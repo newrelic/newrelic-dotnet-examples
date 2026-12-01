@@ -25,7 +25,7 @@ jobs:
 
     steps:
     - name: Harden Runner
-      uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
+      uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
       with:
         disable-sudo: true
         egress-policy: audit
@@ -36,14 +36,14 @@ jobs:
         fetch-depth: 0
 
     - name: Setup .NET 11
-      uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
+      uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
       with:
         dotnet-version: '11.0.x'
         dotnet-quality: 'ga'
 
 
     - name: Initialize CodeQL
-      uses: github/codeql-action/init@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v3.29.5
+      uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v3.29.5
       with:
         languages: csharp
 
@@ -52,6 +52,6 @@ jobs:
         dotnet build 
    
     - name: Perform CodeQL Analysis
-      uses: github/codeql-action/analyze@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v3.29.5
+      uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v3.29.5
       with:
         category: "/language:csharp"
